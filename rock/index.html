@@ -579,7 +579,7 @@ const voice={t0:0,paused:true,src:null,buf:null,dec:false,
 addEventListener("pointerdown",()=>{if(ac&&ac.state!=="running"&&phase!=="idle"){try{ac.resume();}catch(e){}}},true);
 
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const LIST=["env_seq.jpg","fond_confettis.jpg","env_front.png","gateau.png","pieuvre.png","vero_jambes.webp","vero_parle1.webp","vero_parle2.webp","vero_parle3.webp","vero_parle4.webp","vero_danse1.webp","vero_danse2.webp","voix_vero.mp3","chiptune.wav","rock_vero.mp3"];
+const LIST=["env_seq.jpg","fond_confettis.jpg","env_front.png","gateau.png","pieuvre.png","vero_jambes.webp","vero_parle1.webp","vero_parle2.webp","vero_parle3.webp","vero_parle4.webp","vero_danse1.webp","vero_danse2.webp","voix_vero.mp3","chiptune.wav","musique_rock.mp3"];
 
 /* ---------- dancer rig markup ---------- */
 const RIG=`<div class="rig"><img class="part p-base" src="d_base.png" alt="Véro qui danse"><img class="part p-armL" src="d_armL.png" alt=""><img class="part p-armR" src="d_armR.png" alt=""><div class="part p-head"><img src="d_head.png" alt=""><div class="mouth"></div></div></div><div class="neon tag" data-t="Véro"><span>Véro</span></div>`;
@@ -634,10 +634,10 @@ let ac=null;
 try{ac=new (window.AudioContext||window.webkitAudioContext)();}catch(e){ac=null;}
 let master=null,vol=1,lastVol=1;
 if(ac){master=ac.createGain();master.connect(ac.destination);}
-let BEAT=60/140;const LEAD=2.9,VOL=.85,VOL_LOW=.17,DUCK=.06,PRE_B=4*60/132;
+let BEAT=60/140;const LEAD=2.9,VOL=.85,VOL_LOW=.17,DUCK=.06,PRE_B=4*60/115;
 function baseVol(){return firstDone?VOL:VOL_LOW;}
 /* two soundtracks: A = 8-bit intro (envelope → end of Véro's first message), B = Driving Rain once the dance starts */
-const TR={A:{url:"chiptune.wav",bpm:140,drop:4,bars:8,id:"music"},B:{url:"rock_vero.mp3",bpm:132,drop:1.81816,bars:16,id:"musicB"}};
+const TR={A:{url:"chiptune.wav",bpm:140,drop:4,bars:8,id:"music"},B:{url:"musique_rock.mp3",bpm:115,drop:2.097,bars:24,id:"musicB"}};
 for(const k in TR){const t=TR[k];t.loop=t.bars*4*60/t.bpm;t.raw=null;t.buf=null;t.dec=false;t.el={currentTime:0,volume:1,play(){},pause(){}};}
 const M={key:"A",src:null,gain:null,t0:0,on:false,el:false,want:0};
 function decodeMusic(){for(const k in TR)if(SND[TR[k].url]){TR[k].raw=SND[TR[k].url];SND[TR[k].url]=null;}voice.prep();decodeTrack("A");decodeTrack("B");}
